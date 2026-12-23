@@ -1,66 +1,68 @@
-/* Kraken 3D layer stack — scroll-driven exploded view of the coating system. */
-.l3d-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
-.l3d-stage { position: sticky; top: calc(var(--nav-h, 76px) + 1.5rem); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.l3d-view { width: 100%; max-width: 520px; aspect-ratio: 1 / 0.9; perspective: 1400px; perspective-origin: 50% 30%; display: grid; place-items: center; }
-.l3d-scene { position: relative; width: 62%; aspect-ratio: 1 / 1; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
-.l3d-wrap:hover .l3d-scene { transform: rotateX(54deg) rotateZ(-32deg); }
+/* Kraken 3D layer stack: real-texture exploded view of the coating system.
+   data-pin mode: the section pins and scrolling plays each layer in turn. */
+.l3d-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.l3d-stage { display: flex; flex-direction: column; align-items: center; gap: .9rem; }
+.l3d-view { width: 100%; max-width: 560px; aspect-ratio: 1 / .82; perspective: 1500px; perspective-origin: 50% 20%; display: grid; place-items: center; }
+.l3d-scene { position: relative; width: 60%; aspect-ratio: 1; transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 58deg)) rotateZ(var(--rz, -38deg)); will-change: transform; }
 
-.l3d-slab { position: absolute; inset: 0; border-radius: 6px; transform-style: preserve-3d;
-  transform: translateZ(calc(var(--i) * var(--gap, 34px)));
-  transition: transform 0.8s cubic-bezier(.2,.75,.2,1), opacity 0.6s ease, filter 0.6s ease; }
-/* Side faces give each layer real thickness. */
-.l3d-slab::before, .l3d-slab::after { content: ""; position: absolute; background: var(--edge, #555); }
-.l3d-slab::before { left: 0; right: 0; bottom: 0; height: var(--t, 10px); transform-origin: bottom; transform: rotateX(-90deg); filter: brightness(.78); }
-.l3d-slab::after { top: 0; bottom: 0; right: 0; width: var(--t, 10px); transform-origin: right; transform: rotateY(90deg); filter: brightness(.62); }
+.l3d-slab { position: absolute; inset: 0; transform-style: preserve-3d; background-size: cover; background-position: center;
+  transform: translateZ(var(--z, 0px)); opacity: var(--o, 1); will-change: transform, opacity; }
+.l3d-slab::before, .l3d-slab::after { content: ""; position: absolute; background: var(--edge, #777); }
+.l3d-slab::before { left: 0; right: 0; bottom: 0; height: var(--t, 8px); transform-origin: bottom; transform: rotateX(-90deg); filter: brightness(.8); }
+.l3d-slab::after { top: 0; bottom: 0; right: 0; width: var(--t, 8px); transform-origin: right; transform: rotateY(90deg); filter: brightness(.62); }
+.l3d-slab.is-active { box-shadow: 0 0 0 2px rgba(255,107,0,.85), 0 0 40px rgba(255,107,0,.35); }
 
-/* Layers not yet reached hover above, waiting to drop in. */
-.l3d-slab.is-pending { transform: translateZ(calc(var(--i) * var(--gap, 34px) + 170px)); opacity: 0; }
-.l3d-slab.is-done { filter: saturate(.85) brightness(.92); }
-.l3d-slab.is-active { filter: drop-shadow(0 0 18px rgba(255,107,0,.55)); }
+/* Real job-site textures. */
+.l3d-concrete { --edge: #8f8b85; --t: 26px; background-image: url("img/layers/l1-concrete.jpg");
+  background-image: linear-gradient(rgba(0,0,0,.04), rgba(0,0,0,.04)), url("img/layers/l1-concrete.jpg"); }
+.l3d-concrete::before { background: linear-gradient(#9a958e, #77736d); }
+.l3d-repair { --edge: #8a867f; --t: 3px; background-image: url("img/layers/l2-repair.jpg"); }
+.l3d-base { --edge: #55595d; --t: 5px; background:
+  linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.22) 47%, rgba(255,255,255,0) 58%),
+  radial-gradient(ellipse at 30% 30%, #8b9096, #6c7075 70%); }
+.l3d-flake { --edge: #4a4a4a; --t: 5px; background-image: url("img/layers/l4-flake.jpg"); }
+.l3d-top { --edge: rgba(210,230,245,.4); --t: 4px; background:
+  linear-gradient(118deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.6) 41%, rgba(255,255,255,.08) 47%, rgba(255,255,255,0) 60%),
+  rgba(200,225,245,.12); border: 1px solid rgba(255,255,255,.55); box-shadow: inset 0 0 40px rgba(255,255,255,.25); }
 
-.l3d-concrete { --edge: #8d8a85; --t: 18px; background:
-  radial-gradient(circle at 20% 30%, rgba(0,0,0,.08) 0 2px, transparent 3px) 0 0 / 22px 22px,
-  radial-gradient(circle at 70% 60%, rgba(255,255,255,.12) 0 1.5px, transparent 2.5px) 0 0 / 17px 17px,
-  repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.05) 0 3px, transparent 3px 9px),
-  #a9a59f; }
-.l3d-repair { --edge: #77746f; --t: 4px; background:
-  linear-gradient(118deg, transparent 46%, #e2dcd2 46.5% 48%, transparent 48.5%),
-  linear-gradient(32deg, transparent 63%, #e2dcd2 63.5% 64.8%, transparent 65.3%),
-  linear-gradient(160deg, transparent 22%, #e2dcd2 22.5% 23.6%, transparent 24.1%),
-  rgba(150,146,140,.55); }
-.l3d-base { --edge: #4a4744; --t: 6px; background: linear-gradient(135deg, #6b6762, #57534f); }
-.l3d-flake { --edge: #3d3a37; --t: 6px; background:
-  radial-gradient(ellipse 3px 2px at 15% 25%, #f3efe7 99%, transparent) 0 0 / 19px 23px,
-  radial-gradient(ellipse 3px 2px at 60% 70%, #1c1b1a 99%, transparent) 0 0 / 23px 17px,
-  radial-gradient(ellipse 2px 3px at 40% 45%, #9b948a 99%, transparent) 0 0 / 13px 15px,
-  radial-gradient(ellipse 2px 2px at 80% 15%, #c9c1b4 99%, transparent) 0 0 / 11px 19px,
-  #6f6a64; }
-.l3d-top { --edge: rgba(200,225,240,.35); --t: 4px; background:
-  linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 42%, rgba(255,255,255,0) 54%),
-  rgba(190,220,240,.18); border: 1px solid rgba(255,255,255,.5); box-shadow: inset 0 0 30px rgba(255,255,255,.25); }
-
-.l3d-caption { min-height: 3.2em; text-align: center; }
-.l3d-caption strong { display: block; font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: .03em; color: var(--gold, #FF6B00); }
-.l3d-caption span { font-size: .9rem; opacity: .75; }
+.l3d-caption { min-height: 3.4em; text-align: center; margin: 0; }
+.l3d-caption strong { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: .03em; color: var(--gold, #FF6B00); }
+.l3d-caption span { font-size: .92rem; opacity: .78; }
 .l3d-meter { display: flex; gap: 6px; }
-.l3d-meter i { width: 26px; height: 4px; border-radius: 2px; background: currentColor; opacity: .2; transition: opacity .4s, background .4s; }
+.l3d-meter i { width: 30px; height: 4px; border-radius: 2px; background: currentColor; opacity: .2; transition: opacity .3s, background .3s; }
 .l3d-meter i.on { opacity: 1; background: var(--gold, #FF6B00); }
 
-/* Steps on the text side react to the active layer. */
-.l3d-wrap .step { cursor: pointer; transition: opacity .4s ease, transform .4s ease; }
-.l3d-wrap.is-live .step { opacity: .45; }
-.l3d-wrap.is-live .step.is-active { opacity: 1; transform: translateX(6px); }
-.l3d-wrap .step.is-active h3 { color: var(--gold, #FF6B00); }
-.l3d-wrap .steps { padding-bottom: 18vh; }
+[data-layers3d] .step { cursor: pointer; transition: opacity .35s ease, transform .35s ease; }
+[data-layers3d].is-live .step { opacity: .4; }
+[data-layers3d].is-live .step.is-active { opacity: 1; transform: translateX(6px); }
+[data-layers3d] .step.is-active h3 { color: var(--gold, #FF6B00); }
+
+/* Pinned mode: tall section, sticky viewport, scroll scrubs the build. */
+.l3d-pin { position: relative; height: 520vh; padding: 0 !important; overflow: visible !important; }
+.cta-band .container.l3d-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.l3d-sticky { position: sticky; top: var(--nav-h, 76px); height: calc(100vh - var(--nav-h, 76px)); height: calc(100svh - var(--nav-h, 76px));
+  display: flex; align-items: center; overflow: hidden; }
+.l3d-pin .l3d-wrap { width: 100%; }
+.l3d-pin .steps { margin-top: 1.2rem !important; }
+.l3d-hint { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin-top: 1rem; transition: opacity .4s; }
+.l3d-pin.is-done-scrub .l3d-hint { opacity: 0; }
 
 @media (max-width: 860px) {
-  .l3d-wrap { grid-template-columns: 1fr; }
-  .l3d-stage { top: calc(var(--nav-h, 76px) - 4px); z-index: 2; padding: .5rem 0; background: inherit; }
-  .l3d-view { max-width: 300px; }
-  .l3d-scene { --gap: 22px; }
-  .l3d-wrap .steps { padding-bottom: 8vh; }
+  .l3d-wrap, .cta-band .container.l3d-wrap { grid-template-columns: 1fr; gap: .6rem; }
+  .l3d-stage { order: -1; gap: .4rem; }
+  .l3d-view { max-width: 330px; }
+  .l3d-pin .l3d-view { max-width: min(300px, 38svh); }
+  .l3d-pin h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); margin: 0; }
+  .l3d-pin .kicker, .l3d-hint { display: none; }
+  /* On phones only the active step shows, so it all fits one screen. */
+  .l3d-pin .step { display: none; }
+  .l3d-pin .step.is-active { display: flex; transform: none; }
+  .l3d-pin .steps { margin-top: .5rem !important; }
+  .l3d-caption { min-height: 2.8em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .l3d-scene, .l3d-slab, .l3d-wrap .step { transition: none !important; }
-  .l3d-slab.is-pending { opacity: 1; transform: translateZ(calc(var(--i) * var(--gap, 34px))); }
+  .l3d-pin { height: auto; padding: clamp(3.5rem, 8vw, 6.5rem) 0 !important; }
+  .l3d-sticky { position: static; height: auto; }
+  .l3d-pin .step { display: flex !important; }
 }
