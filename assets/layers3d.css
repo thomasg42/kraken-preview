@@ -82,6 +82,17 @@
   animation: l3d-spin 0.45s linear infinite;
   transition: opacity 0.2s ease;
 }
+.l3d-dust {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(240, 236, 228, 0.5), rgba(240, 236, 228, 0.16) 58%, transparent);
+  transition: opacity 0.25s ease;
+}
 @keyframes l3d-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 
 /* 2. Crack repair. */
@@ -89,21 +100,36 @@
 .l3d-repair .l3d-top { background-image: url("img/layers/l2-repair.jpg"); }
 
 /* 3. Pigmented epoxy base. */
-.l3d-base .l3d-top { background: radial-gradient(ellipse at 34% 28%, #8e9297, #6a6e73 72%); }
+.l3d-base .l3d-top {
+  /* wet gloss over pigmented gray */
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse at 34% 28%, #8e9297, #6a6e73 72%);
+}
 .l3d-base .l3d-front, .l3d-base .l3d-left { background: #54585c; }
+.l3d-wet {
+  position: absolute;
+  width: 33.4%;
+  height: 42%;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0.3) 92%, rgba(255, 255, 255, 0.1) 100%);
+}
+.l3d-wet.is-rev { transform: scaleY(-1); }
 
 /* 4. Flake or quartz broadcast: the finish picked in Choose Your Finish. */
-.l3d-flake .l3d-top { background-image: var(--finish-img, linear-gradient(#777, #777)); }
-.l3d-flake .l3d-front, .l3d-flake .l3d-left { background-image: var(--finish-img, linear-gradient(#666, #666)); }
-.l3d-chip {
+.l3d-flake .l3d-top { background: none; }
+.l3d-photo {
   position: absolute;
-  width: 2.7%;
-  height: 1.8%;
-  border-radius: 1px;
+  inset: 0;
   opacity: 0;
-  will-change: transform, opacity;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  background-image: var(--finish-img, linear-gradient(#777, #777));
+  background-size: cover;
+  background-position: center;
 }
+.l3d-chips { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.l3d-air { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.l3d-flake .l3d-front, .l3d-flake .l3d-left { background-image: var(--finish-img, linear-gradient(#666, #666)); }
 
 /* 5. Clear polyaspartic topcoat. */
 .l3d-coat .l3d-top {
@@ -113,6 +139,7 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 .l3d-coat .l3d-front, .l3d-coat .l3d-left { background: rgba(214, 232, 246, 0.42); filter: none; }
+.l3d-coat .l3d-wet { background: linear-gradient(180deg, rgba(225, 238, 250, 0) 0%, rgba(225, 238, 250, 0.12) 45%, rgba(255, 255, 255, 0.5) 91%, rgba(255, 255, 255, 0.15) 100%); }
 .l3d-shine {
   position: absolute;
   inset: -25%;
@@ -123,20 +150,54 @@
 .l3d-top.is-shine .l3d-shine { animation: l3d-shine 1.6s ease-out 0.15s 1 forwards; }
 @keyframes l3d-shine { to { transform: translateX(120%); } }
 
-/* Roller riding the leading edge of the coat being rolled. */
+/* Roller on its pole, riding the lane it is rolling. The nap stripes turn as it rolls. */
 .l3d-roller {
   position: absolute;
-  top: -3%;
-  height: 106%;
-  width: 7%;
-  border-radius: 999px;
+  width: 34%;
+  height: 7.5%;
+  border-radius: 6px;
   opacity: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, #61656a 0%, #b4b8bc 34%, #eceef0 50%, #9a9ea3 70%, #55595d 100%);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 3%, transparent 6% 94%, rgba(0, 0, 0, 0.5) 97%),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.09) 0 2px, rgba(255, 255, 255, 0.06) 2px 4px),
+    linear-gradient(180deg, #44484c 0%, #9a9ea3 28%, #e9ebed 47%, #a7abb0 66%, #3b3f43 100%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 7px 12px -3px rgba(0, 0, 0, 0.5);
   transition: opacity 0.2s ease;
 }
-.l3d-roller.is-clear { background: linear-gradient(90deg, #b9c6cf 0%, #eef4f8 45%, #d6e1e8 62%, #9fadb7 100%); }
+.l3d-roller.is-clear {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 3%, transparent 6% 94%, rgba(0, 0, 0, 0.35) 97%),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0 2px, rgba(255, 255, 255, 0.08) 2px 4px),
+    linear-gradient(180deg, #8d9aa4 0%, #d9e3ea 35%, #f8fbfd 50%, #c4d0d8 68%, #7b8892 100%);
+}
+/* Floor scraper that takes off the loose chips after the broadcast. */
+.l3d-scraper {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  height: 2.4%;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, #2a2a2a 0%, #575757 35%, #151515 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 6px 10px -2px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.2s ease;
+}
+.l3d-arm {
+  position: absolute;
+  left: calc(50% - 1.5px);
+  bottom: 50%;
+  width: 3px;
+  height: calc(var(--size, 300px) * 0.5);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #26292c, #8c9095 50%, #26292c);
+  transform-origin: 50% 100%;
+  transform: rotateX(-64deg);
+}
+.l3d-roller.is-rev .l3d-arm { bottom: auto; top: 50%; transform-origin: 50% 0; transform: rotateX(64deg); }
 
 /* ---------- caption, progress, finish strip ---------- */
 .l3d-meta { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding-top: 0.2rem; }
