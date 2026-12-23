@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta name="robots" content="noindex, nofollow"><meta name="preview-stamp" content="kraken-preview-20261222232319">
+<head><meta name="robots" content="noindex, nofollow"><meta name="preview-stamp" content="kraken-preview-20261223004435">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Quote | Kraken Concrete Coatings | Bozeman, MT</title>
@@ -67,6 +66,8 @@
   </script>
 <link rel="stylesheet" href="assets/photo-polish.css?v=20261029-final-layout">
   <link rel="stylesheet" href="assets/call-now.css?v=20261106">
+  <link rel="stylesheet" href="assets/inky-voice.css?v=20261109-inky1">
+  <link rel="stylesheet" href="assets/kraken-3d.css?v=20261223-3d">
   <style>#quoteForm[hidden] { display: none; }</style>
 </head>
 <body class="photo-story-layout">
@@ -120,24 +121,27 @@
         <div class="reveal">
           <span class="kicker">Request A Quote</span>
           <h2 style="margin-bottom:1.6rem">Tell Us About Your Project</h2>
-          <form class="form-grid" id="quoteForm" action="https://tggai.app.n8n.cloud/webhook/meta-lead" method="POST">
+          <form class="form-grid" id="quoteForm" action="#preview-form-off" onsubmit="return false" method="POST">
             <input type="hidden" name="source" value="krakenconcretecoatings.com">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <!-- Four fields, then submit (Thomas 2026-12-13). lead-path.js joins first + last into fields[name][value];
+                 n8n Map Lead Fields also reads first_name and last_name directly. -->
+            <input type="hidden" name="fields[name][value]" value="">
             <div>
-              <label for="f-name">Name</label>
-              <input id="f-name" type="text" name="fields[name][value]" required autocomplete="name">
+              <label for="f-first">First Name</label>
+              <input id="f-first" type="text" name="first_name" required autocomplete="given-name" autocapitalize="words">
+            </div>
+            <div>
+              <label for="f-last">Last Name</label>
+              <input id="f-last" type="text" name="last_name" required autocomplete="family-name" autocapitalize="words">
+            </div>
+            <div>
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" name="fields[email][value]" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
             </div>
             <div>
               <label for="f-phone">Phone</label>
-              <input id="f-phone" type="tel" name="fields[field_e62922a][value]" required autocomplete="tel">
-            </div>
-            <div class="full">
-              <label for="f-email">Email</label>
-              <input id="f-email" type="email" name="fields[email][value]" required autocomplete="email">
-            </div>
-            <div class="full">
-              <label for="f-msg">Project Details</label>
-              <textarea id="f-msg" name="fields[field_15a1024][raw_value]" placeholder="Approximate square footage, current condition, timeline…"></textarea>
+              <input id="f-phone" type="tel" name="fields[field_e62922a][value]" required autocomplete="tel" inputmode="tel">
             </div>
             <div class="full">
               <button class="btn" type="submit">Send Quote Request</button>
@@ -184,13 +188,27 @@
       </div>
           <div class="contact-proof-pair">
             <figure class="contact-project-photo"><picture class="photo-frame" data-photo-motion data-motion="push"><img src="assets/img/golden-hour/5649.webp" srcset="assets/img/golden-hour/5649-small.webp 640w, assets/img/golden-hour/5649.webp 1116w" sizes="(max-width: 800px) 92vw, 46vw" alt="Emmanuel applying coating along the base of a garage wall" loading="lazy" decoding="async" width="1116" height="1488"></picture><figcaption>Emmanuel detailing the floor at a garage baseboard.</figcaption></figure>
-            <div class="contact-map-card">
-              <a class="contact-map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Bozeman%2C%20MT" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
-              <iframe class="map-embed"
-                src="https://www.google.com/maps?q=Bozeman,+MT&amp;z=10&amp;output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="Map of Bozeman, Montana service area"></iframe>
+            <div class="contact-map-card k3d-area">
+              <div class="k3d-area-head">
+                <div class="k3d-area-title">
+                  <span class="kicker">Service Area</span>
+                  <h3>Where We Work <span class="k3d-area-more">&amp; surrounding areas</span></h3>
+                </div>
+                <a class="contact-map-open" href="https://www.google.com/maps/@45.53,-110.965,9z" target="_blank" rel="noopener" aria-label="Open the whole Kraken service area in Google Maps (opens in a new tab)">Open in Google Maps <span aria-hidden="true">↗</span></a>
+                <ul class="k3d-area-towns" aria-label="Towns Kraken serves">
+                  <li class="is-hq">Bozeman <small>Home base</small></li>
+                  <li>Belgrade</li>
+                  <li>Livingston</li>
+                  <li>Big Sky</li>
+                </ul>
+              </div>
+              <div class="k3d-area-map">
+                <iframe class="map-embed"
+                  src="https://www.google.com/maps?q=Bozeman,+MT&amp;ll=45.47,-111.0&amp;z=8&amp;output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Map of the Kraken service area around Bozeman, Belgrade, Livingston and Big Sky, Montana"></iframe>
+              </div>
             </div>
           </div>
     </div>
@@ -235,8 +253,14 @@
 
 <script src="assets/nav.js?v=20260928-form-failure-visible"></script>
 <script>window.KC_META={enabled:true,datasetId:"1266048612316219",business:"kraken-concrete-coatings"};</script>
-<script src="assets/lead-path.js?v=65773de0821b186e"></script>
+<script src="assets/kraken-3d.js?v=20261223-3d" defer></script>
 <script src="assets/photo-polish.js?v=20261029-original-flow" defer></script>
-<script src="assets/fg-collect.js?v=20261108" data-business="kraken-concrete-coatings" defer></script>
+<nav class="tap-bar" aria-label="Call, text, or get a free quote">
+  <a class="tap-call" href="tel:+14062239149" aria-label="Call Now, Kraken Concrete Coatings at (406) 223-9149"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call Now</span><span class="tap-num">(406) 223-9149</span></a>
+  <a class="tap-text" href="sms:+14062239149?&amp;body=Hi%20Emmanuel%2C%20I%20found%20Kraken%20online%20and%20would%20like%20a%20free%20quote." aria-label="Text Kraken Concrete Coatings at (406) 223-9149"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v2h10V9H7zm0 4v2h7v-2H7z"/></svg><span>Text</span></a>
+  <a class="tap-quote" href="#quoteForm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1zm0 2v2h6V4H9zm-1 7h8v2H8v-2zm0 4h6v2H8v-2z"/></svg><span>Free Quote</span></a>
+</nav>
+<elevenlabs-convai agent-id="agent_2301m2prvs9qe90t19mpck6m072s" placement="bottom-right"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.20.0/dist/index.js" async type="text/javascript"></script>
 </body>
 </html>

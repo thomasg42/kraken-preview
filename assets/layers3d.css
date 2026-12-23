@@ -1,68 +1,288 @@
-/* Kraken 3D layer stack: real-texture exploded view of the coating system.
-   data-pin mode: the section pins and scrolling plays each layer in turn. */
-.l3d-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
-.l3d-stage { display: flex; flex-direction: column; align-items: center; gap: .9rem; }
-.l3d-view { width: 100%; max-width: 560px; aspect-ratio: 1 / .82; perspective: 1500px; perspective-origin: 50% 20%; display: grid; place-items: center; }
-.l3d-scene { position: relative; width: 60%; aspect-ratio: 1; transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 58deg)) rotateZ(var(--rz, -38deg)); will-change: transform; }
+/* Kraken 3D floor build. See layers3d.js.
+   Visible slab edges are the front and the left: with the scene turned -30 to -44deg,
+   those are the faces that point at the viewer. Edges hang DOWN from the surface. */
 
-.l3d-slab { position: absolute; inset: 0; transform-style: preserve-3d; background-size: cover; background-position: center;
-  transform: translateZ(var(--z, 0px)); opacity: var(--o, 1); will-change: transform, opacity; }
-.l3d-slab::before, .l3d-slab::after { content: ""; position: absolute; background: var(--edge, #777); }
-.l3d-slab::before { left: 0; right: 0; bottom: 0; height: var(--t, 8px); transform-origin: bottom; transform: rotateX(-90deg); filter: brightness(.8); }
-.l3d-slab::after { top: 0; bottom: 0; right: 0; width: var(--t, 8px); transform-origin: right; transform: rotateY(90deg); filter: brightness(.62); }
-.l3d-slab.is-active { box-shadow: 0 0 0 2px rgba(255,107,0,.85), 0 0 40px rgba(255,107,0,.35); }
+.l3d-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.cta-band .container.l3d-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+.l3d-stage { min-width: 0; }
 
-/* Real job-site textures. */
-.l3d-concrete { --edge: #8f8b85; --t: 26px; background-image: url("img/layers/l1-concrete.jpg");
-  background-image: linear-gradient(rgba(0,0,0,.04), rgba(0,0,0,.04)), url("img/layers/l1-concrete.jpg"); }
-.l3d-concrete::before { background: linear-gradient(#9a958e, #77736d); }
-.l3d-repair { --edge: #8a867f; --t: 3px; background-image: url("img/layers/l2-repair.jpg"); }
-.l3d-base { --edge: #55595d; --t: 5px; background:
-  linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.22) 47%, rgba(255,255,255,0) 58%),
-  radial-gradient(ellipse at 30% 30%, #8b9096, #6c7075 70%); }
-.l3d-flake { --edge: #4a4a4a; --t: 5px; background-image: url("img/layers/l4-flake.jpg"); }
-.l3d-top { --edge: rgba(210,230,245,.4); --t: 4px; background:
-  linear-gradient(118deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.6) 41%, rgba(255,255,255,.08) 47%, rgba(255,255,255,0) 60%),
-  rgba(200,225,245,.12); border: 1px solid rgba(255,255,255,.55); box-shadow: inset 0 0 40px rgba(255,255,255,.25); }
+/* Studio backdrop: a dark set with a soft overhead light, so the floor reads like a product shot. */
+.l3d-studio {
+  position: relative;
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  color: #f4f1ec;
+  background:
+    radial-gradient(70% 55% at 50% 38%, rgba(255, 236, 214, 0.13), transparent 70%),
+    radial-gradient(120% 90% at 50% 30%, #35312d 0%, #1f1d1b 55%, #131211 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 34px 70px -28px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.l3d-view {
+  position: relative;
+  height: clamp(250px, 46vh, 450px);
+  perspective: 1300px;
+  perspective-origin: 50% 12%;
+  display: grid;
+  place-items: center;
+}
+.l3d-scene { position: relative; transform-style: preserve-3d; will-change: transform; }
+.l3d-shadow {
+  position: absolute;
+  inset: -9%;
+  transform: translateZ(calc(var(--slab-t, 24px) * -1 - 2px));
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.28) 62%, transparent);
+}
 
-.l3d-caption { min-height: 3.4em; text-align: center; margin: 0; }
-.l3d-caption strong { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: .03em; color: var(--gold, #FF6B00); }
-.l3d-caption span { font-size: .92rem; opacity: .78; }
+.l3d-slab { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform, opacity; --t: var(--coat-t, 4px); }
+.l3d-top { position: absolute; inset: 0; overflow: hidden; background-size: cover; background-position: center; }
+/* Light from the back-left: brighter far corner, darker near corner. */
+.l3d-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.24));
+}
+.l3d-front, .l3d-left { position: absolute; background-color: #6d6a66; background-size: cover; background-position: center; }
+.l3d-front { left: 0; right: 0; bottom: 0; height: var(--t); transform-origin: 0 100%; transform: rotateX(90deg); filter: brightness(0.8); }
+.l3d-left { left: 0; top: 0; bottom: 0; width: var(--t); transform-origin: 0 50%; transform: rotateY(90deg); filter: brightness(0.6); }
+.l3d-slab.is-active .l3d-top { box-shadow: 0 0 0 2px rgba(255, 122, 26, 0.95), 0 0 26px rgba(255, 107, 0, 0.35); }
+
+/* 1. Concrete: a thick slab. Raw, stained surface underneath; the grinder reveals the ground surface. */
+.l3d-concrete { --t: var(--slab-t, 24px); }
+.l3d-concrete .l3d-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 27% 33%, rgba(58, 40, 22, 0.42) 0 8%, transparent 15%),
+    radial-gradient(circle at 71% 64%, rgba(30, 24, 18, 0.36) 0 6%, transparent 13%),
+    radial-gradient(ellipse 30% 18% at 58% 22%, rgba(84, 62, 38, 0.3), transparent 70%),
+    radial-gradient(ellipse 22% 14% at 18% 78%, rgba(40, 30, 20, 0.3), transparent 70%),
+    url("img/layers/l1-concrete.jpg") center / cover;
+  filter: brightness(0.7) sepia(0.32) saturate(0.85) contrast(1.15);
+}
+.l3d-clean { position: absolute; inset: 0; background: url("img/layers/l1-concrete.jpg") center / cover; }
+.l3d-concrete .l3d-front, .l3d-concrete .l3d-left {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)), url("img/layers/l1-concrete.jpg");
+}
+.l3d-grinder {
+  position: absolute;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle, #1d1d1d 0 18%, transparent 19%),
+    conic-gradient(from 0deg, #2a2a2a, #5c5c5c 12%, #2a2a2a 25%, #5c5c5c 37%, #2a2a2a 50%, #5c5c5c 62%, #2a2a2a 75%, #5c5c5c 87%, #2a2a2a);
+  box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.5), 0 0 0 9px rgba(225, 220, 210, 0.22), 0 8px 18px rgba(0, 0, 0, 0.5);
+  animation: l3d-spin 0.45s linear infinite;
+  transition: opacity 0.2s ease;
+}
+@keyframes l3d-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* 2. Crack repair. */
+.l3d-repair { --t: 1px; }
+.l3d-repair .l3d-top { background-image: url("img/layers/l2-repair.jpg"); }
+
+/* 3. Pigmented epoxy base. */
+.l3d-base .l3d-top { background: radial-gradient(ellipse at 34% 28%, #8e9297, #6a6e73 72%); }
+.l3d-base .l3d-front, .l3d-base .l3d-left { background: #54585c; }
+
+/* 4. Flake or quartz broadcast: the finish picked in Choose Your Finish. */
+.l3d-flake .l3d-top { background-image: var(--finish-img, linear-gradient(#777, #777)); }
+.l3d-flake .l3d-front, .l3d-flake .l3d-left { background-image: var(--finish-img, linear-gradient(#666, #666)); }
+.l3d-chip {
+  position: absolute;
+  width: 2.7%;
+  height: 1.8%;
+  border-radius: 1px;
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+/* 5. Clear polyaspartic topcoat. */
+.l3d-coat .l3d-top {
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.26) 43%, rgba(255, 255, 255, 0.04) 49%, rgba(255, 255, 255, 0) 60%),
+    rgba(205, 228, 246, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.l3d-coat .l3d-front, .l3d-coat .l3d-left { background: rgba(214, 232, 246, 0.42); filter: none; }
+.l3d-shine {
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.7) 50%, transparent 58%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.l3d-top.is-shine .l3d-shine { animation: l3d-shine 1.6s ease-out 0.15s 1 forwards; }
+@keyframes l3d-shine { to { transform: translateX(120%); } }
+
+/* Roller riding the leading edge of the coat being rolled. */
+.l3d-roller {
+  position: absolute;
+  top: -3%;
+  height: 106%;
+  width: 7%;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #61656a 0%, #b4b8bc 34%, #eceef0 50%, #9a9ea3 70%, #55595d 100%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.2s ease;
+}
+.l3d-roller.is-clear { background: linear-gradient(90deg, #b9c6cf 0%, #eef4f8 45%, #d6e1e8 62%, #9fadb7 100%); }
+
+/* ---------- caption, progress, finish strip ---------- */
+.l3d-meta { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding-top: 0.2rem; }
 .l3d-meter { display: flex; gap: 6px; }
-.l3d-meter i { width: 30px; height: 4px; border-radius: 2px; background: currentColor; opacity: .2; transition: opacity .3s, background .3s; }
-.l3d-meter i.on { opacity: 1; background: var(--gold, #FF6B00); }
+.l3d-meter i { width: 28px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); transition: background 0.3s ease; }
+.l3d-meter i.now { background: rgba(255, 122, 26, 0.55); }
+.l3d-meter i.on { background: #ff7a1a; }
+.l3d-caption { margin: 0; max-width: none; min-height: 2.9em; text-align: center; color: inherit; }
+.l3d-caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #ff8a33;
+}
+.l3d-caption span { display: block; font-size: 0.86rem; line-height: 1.4; color: rgba(244, 241, 236, 0.74); }
 
-[data-layers3d] .step { cursor: pointer; transition: opacity .35s ease, transform .35s ease; }
-[data-layers3d].is-live .step { opacity: .4; }
-[data-layers3d].is-live .step.is-active { opacity: 1; transform: translateX(6px); }
-[data-layers3d] .step.is-active h3 { color: var(--gold, #FF6B00); }
+.l3d-finish { width: 100%; display: flex; align-items: center; gap: 0.6rem; margin-top: 0.15rem; padding-top: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.l3d-finish-tabs { flex: none; display: flex; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; }
+.l3d-finish-tab {
+  min-height: 34px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(255, 255, 255, 0.78);
+  font: 600 0.72rem/1 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.l3d-finish-tab:hover { color: #fff; }
+.l3d-finish-tab[aria-pressed="true"], .l3d-finish-tab[aria-pressed="true"]:hover { background: #ff7a1a; color: #141414; }
+.l3d-finish-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 7px;
+  padding: 4px 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+}
+.l3d-finish-row::-webkit-scrollbar { display: none; }
+.l3d-swatch {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #77716a;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.l3d-swatch:hover { transform: translateY(-2px); }
+.l3d-swatch[aria-pressed="true"] { outline: 2px solid #ff7a1a; outline-offset: 2px; }
+.l3d-finish-tab:focus-visible, .l3d-swatch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-/* Pinned mode: tall section, sticky viewport, scroll scrubs the build. */
-.l3d-pin { position: relative; height: 520vh; padding: 0 !important; overflow: visible !important; }
-.cta-band .container.l3d-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-.l3d-sticky { position: sticky; top: var(--nav-h, 76px); height: calc(100vh - var(--nav-h, 76px)); height: calc(100svh - var(--nav-h, 76px));
-  display: flex; align-items: center; overflow: hidden; }
-.l3d-pin .l3d-wrap { width: 100%; }
-.l3d-pin .steps { margin-top: 1.2rem !important; }
-.l3d-hint { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin-top: 1rem; transition: opacity .4s; }
-.l3d-pin.is-done-scrub .l3d-hint { opacity: 0; }
+/* ---------- steps beside the build ---------- */
+[data-layers3d] .step { cursor: pointer; transition: opacity 0.3s ease; }
+[data-layers3d].is-live .step { opacity: 0.5; }
+[data-layers3d].is-live .step.is-done { opacity: 0.78; }
+[data-layers3d].is-live .step.is-active { opacity: 1; }
+[data-layers3d] .step.is-active h3 { color: var(--gold-text); }
+[data-layers3d] .step[data-n]::before { content: attr(data-n); }
+.cta-band[data-layers3d] .step.is-active h3 { color: #ff8a33; }
+
+/* ---------- pinned: the section holds while scrolling builds the floor ---------- */
+.l3d-pin { position: relative; height: 620vh; padding: 0 !important; overflow: visible !important; }
+.l3d-light { background: linear-gradient(180deg, #faf8f5, #f1eee9); border-top: 1px solid var(--line); }
+.l3d-sticky {
+  position: sticky;
+  top: var(--nav-h, 76px);
+  height: calc(100vh - var(--nav-h, 76px) - var(--tap-h, 0px));
+  height: calc(100svh - var(--nav-h, 76px) - var(--tap-h, 0px) - env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.l3d-pin .l3d-wrap { width: min(1180px, 92vw); margin-inline: auto; }
+.l3d-pin .steps { margin-top: 1rem !important; }
+.l3d-pin .step { padding: 0.7rem 0; }
+.l3d-pin .step p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; }
+.l3d-pin .step.is-active p { max-height: 9em; opacity: 1; }
+.l3d-hint { margin-top: 1rem; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; transition: opacity 0.4s ease; }
+.l3d-pin.is-complete .l3d-hint { opacity: 0; }
+
+/* Laptops with short windows: keep everything inside the held frame. */
+@media (min-width: 861px) and (max-height: 760px) {
+  .l3d-view { height: clamp(220px, 40vh, 360px); }
+  .l3d-pin .step { padding: 0.45rem 0; }
+  .l3d-pin h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+  .l3d-hint { display: none; }
+}
+/* Desktop: keep the build clear of the floating Inky voice card in the bottom-right corner. */
+@media (min-width: 861px) and (min-height: 700px) {
+  .l3d-pin .l3d-stage { margin-bottom: clamp(0px, calc(100svh - 680px), 130px); }
+}
+@media (min-width: 861px) and (min-height: 761px) {
+  .l3d-view { height: clamp(250px, 42vh, 430px); }
+}
 
 @media (max-width: 860px) {
-  .l3d-wrap, .cta-band .container.l3d-wrap { grid-template-columns: 1fr; gap: .6rem; }
-  .l3d-stage { order: -1; gap: .4rem; }
-  .l3d-view { max-width: 330px; }
-  .l3d-pin .l3d-view { max-width: min(300px, 38svh); }
-  .l3d-pin h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); margin: 0; }
-  .l3d-pin .kicker, .l3d-hint { display: none; }
-  /* On phones only the active step shows, so it all fits one screen. */
-  .l3d-pin .step { display: none; }
-  .l3d-pin .step.is-active { display: flex; transform: none; }
-  .l3d-pin .steps { margin-top: .5rem !important; }
-  .l3d-caption { min-height: 2.8em; }
+  .l3d-wrap, .cta-band .container.l3d-wrap { grid-template-columns: 1fr; gap: 0.6rem; align-content: center; }
+  .l3d-pin .l3d-copy { display: contents; }
+  .l3d-pin .l3d-copy > .kicker, .l3d-pin .l3d-hint { display: none; }
+  .l3d-pin .l3d-copy > h2 { order: 0; margin: 0; font-size: clamp(1.45rem, 6.4vw, 2rem); }
+  .l3d-pin .l3d-stage { order: 1; }
+  .l3d-pin .steps { order: 2; margin-top: 0 !important; }
+  .l3d-pin .step { display: none; padding: 0.15rem 0; grid-template-columns: 46px 1fr; gap: 0.75rem; border-bottom: 0; }
+  .l3d-pin .step::before { font-size: 1.9rem; }
+  .l3d-pin .step.is-active { display: grid; }
+  .l3d-pin .step h3 { font-size: 1.3rem; }
+  .l3d-pin .step p { font-size: 0.9rem; }
+  .l3d-studio { padding: 8px 10px 10px; border-radius: 14px; }
+  .l3d-view { height: min(34svh, 270px); }
+  .l3d-caption { min-height: 2.6em; }
+  .l3d-caption strong { font-size: 1.3rem; }
+  .l3d-caption span { font-size: 0.8rem; }
+  .l3d-swatch { width: 36px; height: 36px; }
 }
+/* Phones: Inky's floating card would sit on the step text while the floor builds, so it steps
+   aside while the frame is held and comes back as soon as the section scrolls on. */
+@media (max-width: 860px) {
+  html.l3d-holding elevenlabs-convai { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+}
+/* Small phones (iPhone SE and similar): drop the extras so the build and the step still fit. */
+@media (max-width: 860px) and (max-height: 640px) {
+  .l3d-pin .l3d-copy > h2, .l3d-finish { display: none; }
+  .l3d-view { height: min(32svh, 190px); }
+  .l3d-caption { min-height: 1.3em; }
+  .l3d-caption span { display: none; }
+  .l3d-pin .step p { font-size: 0.85rem; line-height: 1.45; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .l3d-pin { height: auto; padding: clamp(3.5rem, 8vw, 6.5rem) 0 !important; }
-  .l3d-sticky { position: static; height: auto; }
-  .l3d-pin .step { display: flex !important; }
+  .l3d-sticky { position: static; height: auto; overflow: visible; }
+  .l3d-pin .l3d-copy { display: block; }
+  .l3d-pin .step { display: grid !important; }
+  .l3d-pin .step p { max-height: none; opacity: 1; }
+  .l3d-grinder, .l3d-top.is-shine .l3d-shine { animation: none; }
 }

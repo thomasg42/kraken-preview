@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta name="robots" content="noindex, nofollow"><meta name="preview-stamp" content="kraken-preview-20261222232319">
+<head><meta name="robots" content="noindex, nofollow"><meta name="preview-stamp" content="kraken-preview-20261223004435">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services &amp; Colors — Kraken Concrete Coatings | Bozeman, MT</title>
@@ -67,9 +66,11 @@
   </script>
 <link rel="stylesheet" href="assets/photo-polish.css?v=20261029-final-layout">
   <link rel="stylesheet" href="assets/call-now.css?v=20261106">
-  <link rel="stylesheet" href="assets/layers3d.css?v=20261222c">
+  <link rel="stylesheet" href="assets/inky-voice.css?v=20261109-inky1">
+  <link rel="stylesheet" href="assets/layers3d.css?v=20261223-3d">
+  <link rel="stylesheet" href="assets/kraken-3d.css?v=20261223-3d">
 </head>
-<body class="photo-story-layout">
+<body class="photo-story-layout page-services">
 
 <header class="nav">
   <div class="nav-inner">
@@ -109,6 +110,16 @@
       <span class="kicker">Services</span>
       <h1>Coatings Built For Montana</h1>
       <p>Professional-grade epoxy, flake, and polyaspartic systems using Citadel Floors products — engineered for freeze-thaw cycles, road salt, hot tires, and decades of daily use.</p>
+    </div>
+    <div class="k3d-hero-art" aria-hidden="true">
+      <div class="k3d-tile-stage">
+        <div class="k3d-tile" data-finish-follow>
+          <div class="k3d-tile-shadow"></div>
+          <div class="k3d-tile-top"></div>
+          <div class="k3d-tile-front"></div>
+          <div class="k3d-tile-left"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -182,14 +193,21 @@
       </div>
 
       <div class="picker-tabs" role="tablist">
-        <button class="picker-tab active" data-tab="flake" role="tab">Decorative Flake<small>15 colors</small></button>
-        <button class="picker-tab" data-tab="quartz" role="tab">Decorative Quartz<small>10 colors</small></button>
+        <button class="picker-tab active" type="button" data-tab="flake" role="tab" aria-selected="true">Decorative Flake<small>15 colors</small></button>
+        <button class="picker-tab" type="button" data-tab="quartz" role="tab" aria-selected="false">Decorative Quartz<small>10 colors</small></button>
       </div>
 
       <div class="picker-layout">
         <div class="swatch-grid" id="swatchGrid"></div>
-        <aside class="picker-preview" id="pickerPreview">
-          <div class="preview-chip" id="previewChip"></div>
+        <aside class="picker-preview" id="pickerPreview" data-k3d-tilt>
+          <div class="k3d-tile-stage" aria-hidden="true">
+            <div class="k3d-tile" data-finish-follow>
+              <div class="k3d-tile-shadow"></div>
+              <div class="preview-chip k3d-tile-top" id="previewChip"></div>
+              <div class="k3d-tile-front"></div>
+              <div class="k3d-tile-left"></div>
+            </div>
+          </div>
           <div class="sys" id="previewSys"></div>
           <h3 id="previewName"></h3>
           <p id="previewDesc"></p>
@@ -202,22 +220,23 @@
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="photo-margin-texture">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">How It Works</span>
-        <h2>The Five-Step Kraken Install</h2>
-      </div>
-      <div class="l3d-wrap" data-layers3d>
-      <div class="steps">
-        <div class="step reveal"><div><h3>Diamond Grinding</h3><p>Mechanical surface prep opens the concrete's pores for a permanent bond — never shortcuts, never acid etching.</p></div></div>
-        <div class="step reveal"><div><h3>Crack &amp; Spall Repair</h3><p>Every crack is chased, filled, and sealed. Moisture testing confirms the slab is ready before a drop of coating goes down.</p></div></div>
-        <div class="step reveal"><div><h3>Epoxy Base Coat</h3><p>Professional-grade pigmented epoxy rolled to the correct millage — the structural backbone of the system.</p></div></div>
-        <div class="step reveal"><div><h3>Broadcast To Rejection</h3><p>Flake or quartz is broadcast until the floor can't hold any more, then scraped smooth. Full, uniform coverage guaranteed.</p></div></div>
-        <div class="step reveal"><div><h3>Polyaspartic Topcoat</h3><p>Crystal-clear, UV-stable topcoat locks it all in with a mirror shine. Walk on it the same day, park on it in 24 hours.</p></div></div>
-      </div>
-      <div class="l3d-stage"></div>
+  <!-- PROCESS: pinned 3D floor build in the finish picked above (assets/layers3d.js) -->
+  <section class="l3d-pin l3d-light" data-layers3d data-pin id="install">
+    <div class="l3d-sticky">
+      <div class="container l3d-wrap">
+        <div class="l3d-copy">
+          <span class="kicker">How It Works</span>
+          <h2>The Five-Step Kraken Install</h2>
+          <div class="steps">
+            <div class="step" data-layers="0"><div><h3>Diamond Grinding</h3><p>Mechanical surface prep opens the concrete's pores for a permanent bond — never shortcuts, never acid etching.</p></div></div>
+            <div class="step" data-layers="1"><div><h3>Crack &amp; Spall Repair</h3><p>Every crack is chased, filled, and sealed. Moisture testing confirms the slab is ready before a drop of coating goes down.</p></div></div>
+            <div class="step" data-layers="2"><div><h3>Epoxy Base Coat</h3><p>Professional-grade pigmented epoxy rolled to the correct millage — the structural backbone of the system.</p></div></div>
+            <div class="step" data-layers="3"><div><h3>Broadcast To Rejection</h3><p>Flake or quartz is broadcast until the floor can't hold any more, then scraped smooth. Full, uniform coverage guaranteed.</p></div></div>
+            <div class="step" data-layers="4"><div><h3>Polyaspartic Topcoat</h3><p>Crystal-clear, UV-stable topcoat locks it all in with a mirror shine. Walk on it the same day, park on it in 24 hours.</p></div></div>
+          </div>
+          <p class="l3d-hint">Keep scrolling to watch your floor go down</p>
+        </div>
+        <div class="l3d-stage"></div>
       </div>
     </div>
   </section>
@@ -278,74 +297,48 @@
 </footer>
 
 <script src="assets/nav.js?v=20260928-form-failure-visible"></script>
+<script src="assets/finishes.js?v=20261223-3d"></script>
 <script>
-/* ---- Color picker ---- */
+/* ---- Color picker (finish data and the shared selection live in assets/finishes.js) ---- */
 (function () {
   "use strict";
 
-  var SYSTEMS = {
-    flake: {
-      label: "Decorative Flake",
-      desc: "Multi-colored polymer chips broadcast into a pigmented epoxy base and sealed under clear polyaspartic. The most popular system for garages, patios, basements, and commercial floors.",
-      img: true,
-      colors: [
-        ["Gravel", "assets/img/flake/gravel.webp"],
-        ["Denim", "assets/img/flake/denim.webp"],
-        ["Saddle Tan", "assets/img/flake/saddle-tan.webp"],
-        ["Domino", "assets/img/flake/domino.webp"],
-        ["Wombat", "assets/img/flake/wombat.webp"],
-        ["Nightfall", "assets/img/flake/nightfall.webp"],
-        ["Tidal Wave", "assets/img/flake/tidal-wave.webp"],
-        ["Creekbed", "assets/img/flake/creekbed.webp"],
-        ["Cabin Fever", "assets/img/flake/cabin-fever.webp"],
-        ["Desert", "assets/img/flake/desert.webp"],
-        ["Basalt", "assets/img/flake/basalt.webp"],
-        ["Garnet Stone", "assets/img/flake/garnet-stone.webp"],
-        ["Obsidian", "assets/img/flake/obsidian.webp"],
-        ["Pumice", "assets/img/flake/pumice.webp"],
-        ["Schist", "assets/img/flake/schist.webp"]
-      ]
-    },
-    quartz: {
-      label: "Decorative Quartz",
-      desc: "Colored quartz granules deliver a refined, uniform texture with superior slip resistance — ideal for pool decks, patios, showers, and commercial wet areas.",
-      img: true,
-      colors: [
-        ["Desert Sand", "assets/img/quartz/desert-sand.webp"],
-        ["Poise", "assets/img/quartz/poise.webp"],
-        ["Caramel", "assets/img/quartz/caramel.webp"],
-        ["Slate", "assets/img/quartz/slate.webp"],
-        ["Coffee", "assets/img/quartz/coffee.webp"],
-        ["Sandalwood", "assets/img/quartz/sandalwood.webp"],
-        ["Sage Brush", "assets/img/quartz/sage-brush.webp"],
-        ["Light Blue", "assets/img/quartz/light-blue.webp"],
-        ["Blue Granite", "assets/img/quartz/blue-granite.webp"],
-        ["Black Granite", "assets/img/quartz/black-granite.webp"]
-      ]
-    },
-  };
-
+  var SYSTEMS = window.KRAKEN_FINISHES;
+  var Store = window.KrakenFinish;
   var grid = document.getElementById("swatchGrid");
+  if (!SYSTEMS || !grid) return;
   var chip = document.getElementById("previewChip");
+  var tile = chip.closest ? chip.closest(".k3d-tile") : null;
   var sysEl = document.getElementById("previewSys");
   var nameEl = document.getElementById("previewName");
   var agreementCta = document.getElementById("previewAgreementCta");
   var descEl = document.getElementById("previewDesc");
-  var current = "flake";
+  var tabs = document.querySelectorAll(".picker-tab");
 
   function bgFor(sys, value) {
+    var src = Store && Store.url ? Store.url(value) : value;
     return sys.img
-      ? "url('" + value + "')"
+      ? "url('" + src + "')"
       : "linear-gradient(" + value + "," + value + ")";
   }
 
-  function select(sysKey, name, value, swatchEl) {
+  function select(sysKey, name, value, swatchEl, quiet) {
     var sys = SYSTEMS[sysKey];
     grid.querySelectorAll(".swatch").forEach(function (s) {
       s.classList.remove("selected");
+      s.setAttribute("aria-pressed", "false");
     });
-    if (swatchEl) swatchEl.classList.add("selected");
+    if (swatchEl) {
+      swatchEl.classList.add("selected");
+      swatchEl.setAttribute("aria-pressed", "true");
+    }
     chip.style.backgroundImage = bgFor(sys, value);
+    if (tile) {
+      tile.style.setProperty("--finish-img", bgFor(sys, value));
+      tile.classList.remove("is-pop");
+      void tile.offsetWidth;
+      tile.classList.add("is-pop");
+    }
     sysEl.textContent = sys.label;
     nameEl.textContent = name;
     descEl.textContent = sys.desc;
@@ -353,16 +346,18 @@
     agreementCta.href = "agreement.html?color=" + encodeURIComponent(agreementSystem + " — " + name);
     agreementCta.textContent = "Review agreement for " + name;
     agreementCta.setAttribute("aria-label", "Review an agreement for " + name + " in " + sys.label);
+    if (!quiet && Store) Store.set({ sys: sysKey, name: name, img: value }, "picker");
   }
 
-  function render(sysKey) {
-    current = sysKey;
+  function render(sysKey, pick, quiet) {
     var sys = SYSTEMS[sysKey];
     grid.innerHTML = "";
+    var chosen = null;
     sys.colors.forEach(function (c, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "swatch" + (i === 0 ? " selected" : "");
+      b.className = "swatch";
+      b.setAttribute("aria-pressed", "false");
       b.innerHTML =
         '<span class="chip" style="background-image:' + bgFor(sys, c[1]) + '"></span>' +
         '<span class="label">' + c[0] + "</span>";
@@ -370,26 +365,44 @@
         select(sysKey, c[0], c[1], b);
       });
       grid.appendChild(b);
+      if (i === 0 || c[0] === pick) {
+        if (!chosen || c[0] === pick) chosen = { c: c, b: b };
+      }
     });
-    var first = sys.colors[0];
-    select(sysKey, first[0], first[1], grid.querySelector(".swatch"));
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === sysKey;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    select(sysKey, chosen.c[0], chosen.c[1], chosen.b, quiet);
   }
 
-  document.querySelectorAll(".picker-tab").forEach(function (tab) {
+  tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
-      document.querySelectorAll(".picker-tab").forEach(function (t) {
-        t.classList.remove("active");
-      });
-      tab.classList.add("active");
       render(tab.dataset.tab);
     });
   });
 
-  render(current);
+  /* A finish picked on a 3D floor build updates this picker too. */
+  document.addEventListener("kraken:finish", function (e) {
+    var d = e.detail || {};
+    if (d.source === "picker" || !SYSTEMS[d.sys]) return;
+    render(d.sys, d.name, true);
+  });
+
+  var saved = Store ? Store.get() : null;
+  render(saved && SYSTEMS[saved.sys] ? saved.sys : "flake", saved ? saved.name : null, true);
 })();
 </script>
-<script src="assets/layers3d.js?v=20261222c" defer></script>
+<script src="assets/layers3d.js?v=20261223-3d" defer></script>
+<script src="assets/kraken-3d.js?v=20261223-3d" defer></script>
 <script src="assets/photo-polish.js?v=20261029-original-flow" defer></script>
-<script src="assets/fg-collect.js?v=20261108" data-business="kraken-concrete-coatings" defer></script>
+<nav class="tap-bar" aria-label="Call, text, or get a free quote">
+  <a class="tap-call" href="tel:+14062239149" aria-label="Call Now, Kraken Concrete Coatings at (406) 223-9149"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call Now</span><span class="tap-num">(406) 223-9149</span></a>
+  <a class="tap-text" href="sms:+14062239149?&amp;body=Hi%20Emmanuel%2C%20I%20found%20Kraken%20online%20and%20would%20like%20a%20free%20quote." aria-label="Text Kraken Concrete Coatings at (406) 223-9149"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v2h10V9H7zm0 4v2h7v-2H7z"/></svg><span>Text</span></a>
+  <a class="tap-quote" href="contact.html#quoteForm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1zm0 2v2h6V4H9zm-1 7h8v2H8v-2zm0 4h6v2H8v-2z"/></svg><span>Free Quote</span></a>
+</nav>
+<elevenlabs-convai agent-id="agent_2301m2prvs9qe90t19mpck6m072s" placement="bottom-right"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.20.0/dist/index.js" async type="text/javascript"></script>
 </body>
 </html>

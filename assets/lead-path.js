@@ -202,8 +202,7 @@
     try {
       if (!metaConfig() || analyticsBlocked() || !queryAllowed()) return false;
       if (kind === 'CallIntent') {
-        var named = document.querySelector ? document.querySelector('[name="fields[name][value]"]') : null;
-        if (isQa(named && named.value)) return false;
+        if (isQa(typedName())) return false;
       }
       installPixel();
       if (typeof window.fbq !== 'function') return false;
@@ -211,6 +210,17 @@
       else window.fbq('trackCustom', 'CallIntent', {}, { eventID: eventId });
       return true;
     } catch (error) { return false; }
+  }
+
+  // First + last from the four-field form (2026-12-13); the older single name field still works.
+  function typedName() {
+    if (!document.querySelector) return '';
+    var first = document.querySelector('[name="first_name"]');
+    var last = document.querySelector('[name="last_name"]');
+    var joined = [first && first.value, last && last.value].map(function (v) { return String(v || '').trim(); }).filter(Boolean).join(' ');
+    if (joined) return joined;
+    var named = document.querySelector('[name="fields[name][value]"]');
+    return named ? String(named.value || '').trim() : '';
   }
 
   function deliveryNote(body, id) {
@@ -271,6 +281,9 @@
     var button = form.querySelector('button[type="submit"]');
     var label = button.textContent;
     var data = new FormData(form);
+    var first = String(data.get('first_name') || '').trim();
+    var last = String(data.get('last_name') || '').trim();
+    if (first || last) data.set('fields[name][value]', (first + ' ' + last).trim());
     var name = data.get('fields[name][value]') || '';
     var qa = isQa(name);
     var id = currentLeadId();
