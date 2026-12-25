@@ -81,10 +81,12 @@ elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)
 #quoteForm { scroll-margin-top: calc(var(--nav-h) + 24px); }
 @media print { .tap-bar { display: none; } body.photo-story-layout { padding-bottom: 0; } }
 
-/* ---------- 3D finish tile: a sample slab with the real layer cross-section on its edges ---------- */
+/* ---------- sample tile: the Gemini finished slab in the chosen finish ----------
+   Two stacked Gemini pictures (the repaired slab and that finish's sealed coat, pinned to the
+   slab's top face) when the finish has them; otherwise the real swatch photo, tilted. Code only
+   places and tilts the pictures (Thomas, 2026-12-23). */
 .k3d-tile-stage { display: grid; place-items: center; perspective: 900px; }
 .k3d-tile {
-  --tt: 26px;
   --trx: 56deg;
   --trz: -36deg;
   position: relative;
@@ -95,12 +97,6 @@ elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)
 }
 .k3d-tile.is-pop { animation: k3d-pop 0.5s ease; }
 @keyframes k3d-pop { 0% { scale: 1; } 40% { scale: 1.06; } 100% { scale: 1; } }
-.k3d-tile-shadow {
-  position: absolute;
-  inset: -12%;
-  transform: translateZ(calc(var(--tt) * -1 - 2px));
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.2) 60%, transparent);
-}
 .k3d-tile-top {
   position: absolute;
   inset: 0;
@@ -110,48 +106,15 @@ elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)
   background-position: center;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
-.k3d-tile-top::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.16) 70%, rgba(255, 255, 255, 0) 78%),
-    linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.26));
+.k3d-tile-slab, .k3d-tile-finish { display: none; }
+/* the dark band frames its images (.cta-band img); the sample slab is a cut-out and stays unframed */
+.k3d-tile .k3d-tile-slab, .k3d-tile .k3d-tile-finish { border: 0; border-radius: 0; box-shadow: none; }
+.k3d-tile.has-slab {
+  aspect-ratio: 2000 / 1218;
+  transform: rotateX(calc((var(--trx) - 56deg) * 0.3)) rotateY(calc((var(--trz) + 36deg) * 0.3));
 }
-/* Edge cross-section, surface to slab: clear topcoat, the finish, epoxy base, concrete. */
-.k3d-tile-front {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--tt);
-  transform-origin: 0 100%;
-  transform: rotateX(90deg);
-  background:
-    linear-gradient(rgba(226, 238, 248, 0.8), rgba(226, 238, 248, 0.8)) 0 100% / 100% 12% no-repeat,
-    var(--finish-img, linear-gradient(#777, #777)) 0 85.7% / 100% 16% no-repeat,
-    linear-gradient(#5f6368, #5f6368) 0 68.2% / 100% 12% no-repeat,
-    linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)),
-    url("img/layers/l1-concrete.jpg") center / cover;
-  filter: brightness(0.9);
-}
-.k3d-tile-left {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--tt);
-  transform-origin: 0 50%;
-  transform: rotateY(90deg);
-  background:
-    linear-gradient(rgba(226, 238, 248, 0.8), rgba(226, 238, 248, 0.8)) 0 0 / 12% 100% no-repeat,
-    var(--finish-img, linear-gradient(#777, #777)) 14.3% 0 / 16% 100% no-repeat,
-    linear-gradient(#5f6368, #5f6368) 31.8% 0 / 12% 100% no-repeat,
-    linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)),
-    url("img/layers/l1-concrete.jpg") center / cover;
-  filter: brightness(0.66);
-}
+.k3d-tile.has-slab .k3d-tile-top { display: none; }
+.k3d-tile.has-slab .k3d-tile-slab, .k3d-tile.has-slab .k3d-tile-finish { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* Services page hero: a floating sample slab beside the headline. */
 .page-services .page-hero { position: relative; overflow: hidden; }
@@ -164,7 +127,8 @@ elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)
   pointer-events: none;
 }
 .k3d-hero-art .k3d-tile-stage { height: 100%; perspective: 1000px; }
-.k3d-hero-art .k3d-tile { width: 62%; --tt: 30px; animation: k3d-float 8s ease-in-out infinite; }
+.k3d-hero-art .k3d-tile { width: 62%; animation: k3d-float 8s ease-in-out infinite; }
+.k3d-hero-art .k3d-tile.has-slab { width: 100%; }
 @keyframes k3d-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 @media (min-width: 981px) { .page-services .page-hero .container > * { max-width: min(60%, 720px); } }
 @media (max-width: 980px) { .k3d-hero-art { display: none; } }
@@ -264,6 +228,7 @@ elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)
 }
 .picker-preview .k3d-tile-stage { height: clamp(190px, 22vw, 250px); margin: -0.3rem 0 0.4rem; }
 .picker-preview .k3d-tile { width: min(58%, 210px); }
+.picker-preview .k3d-tile.has-slab { width: min(92%, 330px); }
 .picker-preview .preview-chip { margin: 0; border: 0; aspect-ratio: auto; }
 .picker-preview h3 { color: #ff8a33; }
 .picker-preview .sys { color: rgba(255, 255, 255, 0.6); }

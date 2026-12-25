@@ -2,7 +2,8 @@
    1. Phones: the bottom Call / Text / Free Quote bar steps aside while a form field is focused.
    2. Cards that settle flat as they scroll in (service-area map).
    3. Desktop mouse: service cards and finish tiles lean toward the pointer.
-   4. Finish tiles show the visitor's chosen finish (see finishes.js). */
+   4. Sample tiles show the visitor's chosen finish (see finishes.js): the Gemini finished slab
+      when that finish has its pictures (assets/layers3d-art.js), otherwise the real swatch. */
 (function () {
   "use strict";
   function mq(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
@@ -69,13 +70,24 @@
   }
 
   var Store = window.KrakenFinish;
+  // The sealed-coat picture for a finish, pinned to the same frame as the slab picture.
+  function slabCoat(sel) {
+    var art = window.KRAKEN_LAYER_ART, m = /([^\/]+)\.\w+$/.exec(sel.img || "");
+    var fa = art && art.finishes ? art.finishes[sel.sys + "/" + (m ? m[1] : "")] : null;
+    if (!fa) return null;
+    var file = fa.top + "-m.webp";
+    return typeof window.KRAKEN_LAYER_URL === "function" ? window.KRAKEN_LAYER_URL(file) : "assets/img/layers3d/" + file;
+  }
   function paint(sel) {
     if (!sel || !sel.img) return;
     var url = "url('" + (Store && Store.url ? Store.url(sel.img) : sel.img) + "')";
+    var coat = slabCoat(sel);
     Array.prototype.forEach.call(document.querySelectorAll(".k3d-tile[data-finish-follow]"), function (t) {
-      t.style.setProperty("--finish-img", url);
       var top = t.querySelector(".k3d-tile-top");
       if (top) top.style.backgroundImage = url;
+      var fin = t.querySelector(".k3d-tile-finish");
+      if (fin && coat && fin.getAttribute("src") !== coat) fin.setAttribute("src", coat);
+      t.classList.toggle("has-slab", !!(fin && coat));
     });
   }
   if (Store) {
