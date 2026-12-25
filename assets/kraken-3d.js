@@ -3,7 +3,8 @@
    2. Cards that settle flat as they scroll in (service-area map).
    3. Desktop mouse: service cards and finish tiles lean toward the pointer.
    4. Sample tiles show the visitor's chosen finish (see finishes.js): the Gemini finished slab
-      when that finish has its pictures (assets/layers3d-art.js), otherwise the real swatch. */
+      when that finish has its pictures (assets/layers3d-art.js), otherwise the real swatch.
+   6. Phones: Inky waits as a small "Ask Inky" button above the bar. */
 (function () {
   "use strict";
   function mq(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
@@ -112,4 +113,31 @@
       if (t) warm(t.getAttribute("data-tab") || t.getAttribute("data-sys"));
     }, { capture: true, passive: true });
   });
+
+  /* 6. Phones: Inky's card covered the hero's quote and call buttons on small phones, so it waits as
+        a small "Ask Inky" button above the bar. Tapping it brings back Inky's own card. A card
+        opened but not used folds back after a scroll; once someone uses it, it stays. */
+  var inky = document.querySelector("elevenlabs-convai");
+  if (inky && window.matchMedia && document.body) {
+    var root = document.documentElement, phoneMq = window.matchMedia("(max-width: 860px), (orientation: landscape) and (max-height: 500px)");
+    var engaged = false, openY = 0;
+    var pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "inky-pill";
+    pill.setAttribute("aria-label", "Ask Inky, the Kraken voice assistant");
+    pill.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg><span>Ask Inky</span>';
+    document.body.appendChild(pill);
+    var fold = function () { root.classList.toggle("inky-mini", phoneMq.matches && !engaged); };
+    fold();
+    if (phoneMq.addEventListener) phoneMq.addEventListener("change", fold); else if (phoneMq.addListener) phoneMq.addListener(fold);
+    pill.addEventListener("click", function () {
+      openY = window.pageYOffset;
+      root.classList.remove("inky-mini");
+    });
+    inky.addEventListener("pointerdown", function () { engaged = true; root.classList.remove("inky-mini"); });
+    window.addEventListener("scroll", function () {
+      if (engaged || !phoneMq.matches || root.classList.contains("inky-mini")) return;
+      if (Math.abs(window.pageYOffset - openY) > 240) fold();
+    }, { passive: true });
+  }
 })();

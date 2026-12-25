@@ -153,7 +153,7 @@
 }
 /* Phones: Inky's floating card would sit on the step text while the floor builds, so it steps
    aside while the frame is held and comes back as soon as the section scrolls on. */
-@media (max-width: 860px) {
+@media (max-width: 860px), (orientation: landscape) and (max-height: 500px) {
   html.l3d-holding elevenlabs-convai { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 }
 /* Small phones (iPhone SE and similar): drop the extras so the build and the step still fit. */
@@ -163,6 +163,28 @@
   .l3d-caption { min-height: 1.3em; }
   .l3d-caption span { display: none; }
   .l3d-pin .step p { font-size: 0.85rem; line-height: 1.45; }
+}
+
+/* Phones on their side (and any very short window): the held frame is only 200-300 px tall, so the
+   build sits beside the step it is showing, the way it does on desktop. Stacked, the picture's top
+   went under the header and the step text under the bar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .l3d-wrap, .cta-band .container.l3d-wrap { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 0.5rem 1.5rem; align-items: center; align-content: center; }
+  .l3d-pin .l3d-copy { display: block; }
+  .l3d-pin .l3d-stage { order: 1; margin-bottom: 0; }
+  .l3d-pin .l3d-copy > .kicker, .l3d-pin .l3d-hint { display: none; }
+  .l3d-pin .l3d-copy > h2 { display: block; margin: 0 0 0.45rem; font-size: clamp(1.15rem, 3vw, 1.55rem); }
+  .l3d-pin .steps { margin-top: 0 !important; }
+  .l3d-pin .step { display: none; padding: 0; grid-template-columns: 40px 1fr; gap: 0.6rem; border-bottom: 0; }
+  .l3d-pin .step.is-active { display: grid; }
+  .l3d-pin .step::before { font-size: 1.6rem; }
+  .l3d-pin .step h3 { font-size: 1.1rem; }
+  .l3d-pin .step p { font-size: 0.84rem; line-height: 1.45; }
+  .l3d-studio { padding: 6px 8px 8px; border-radius: 12px; }
+  .l3d-view { height: calc(100svh - var(--nav-h, 76px) - var(--tap-h, 52px) - env(safe-area-inset-bottom, 0px) - 64px); min-height: 110px; }
+  .l3d-caption { min-height: 0; }
+  .l3d-caption strong { font-size: 1.1rem; }
+  .l3d-caption span, .l3d-finish { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

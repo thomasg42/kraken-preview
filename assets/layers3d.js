@@ -627,6 +627,9 @@
         Array.prototype.forEach.call(strip.row.children, function (b) {
           b.setAttribute("aria-pressed", String(b.dataset.name === sel.name));
         });
+        // Keep the chosen swatch in view inside the row (a phone shows only four or five at once).
+        var on = strip.row.querySelector('.l3d-swatch[aria-pressed="true"]');
+        if (on) strip.row.scrollLeft = Math.max(0, on.offsetLeft - strip.row.offsetLeft - (strip.row.clientWidth - on.offsetWidth) / 2);
       }
       if (lastSeg >= 3) setCaption(lastSeg);
       redraw();

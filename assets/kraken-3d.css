@@ -3,6 +3,8 @@
    Loaded after style.css, photo-polish.css and call-now.css. */
 
 :root { --tap-h: 64px; }
+/* Phones on their side: every pixel of height counts, so the bar slims to 52 px (still a full thumb target). */
+@media (orientation: landscape) and (max-height: 500px) { :root { --tap-h: 52px; } }
 
 /* ---------- header fades into the page instead of ending in a hard white bar ---------- */
 .nav,
@@ -26,6 +28,12 @@
   backdrop-filter: blur(12px);
   -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+}
+/* Phones: while a 3D build holds the screen, the fade pulls in tight under the header so it never
+   blurs the build's title (it washed out "The Five-Step Kraken Install" on 390 px phones). */
+@media (max-width: 860px), (orientation: landscape) and (max-height: 500px) {
+  .nav::before { transition: height 0.3s ease; }
+  html.l3d-holding .nav::before { height: calc(100% + 8px); }
 }
 
 /* ---------- bottom action bar: Call Now / Text / Free Quote on every page ---------- */
@@ -79,7 +87,40 @@ body.kb-open .tap-bar { transform: translateY(110%); }
 body.kb-open elevenlabs-convai { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)) !important; }
 #quoteForm { scroll-margin-top: calc(var(--nav-h) + 24px); }
-@media print { .tap-bar { display: none; } body.photo-story-layout { padding-bottom: 0; } }
+@media print { .tap-bar, .inky-pill { display: none; } body.photo-story-layout { padding-bottom: 0; } }
+
+/* ---------- phones: Inky waits as a small "Ask Inky" button above the bar ----------
+   Inky's own card covered the hero's quote and call buttons on small phones. Tapping the button
+   brings the card back (kraken-3d.js); desktop keeps the card in its corner. */
+.inky-pill { display: none; }
+@media (max-width: 860px), (orientation: landscape) and (max-height: 500px) {
+  html.inky-mini elevenlabs-convai { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+  html.inky-mini .inky-pill { display: inline-flex; }
+  html.l3d-holding .inky-pill, body.kb-open .inky-pill { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.inky-pill {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 94;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem 0 0.8rem;
+  border: 1px solid rgba(255, 122, 26, 0.7);
+  border-radius: 999px;
+  background: rgba(22, 21, 20, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font: 600 0.86rem/1 var(--font-body);
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.inky-pill svg { width: 18px; height: 18px; flex: none; color: #ff7a1a; }
+.inky-pill:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* ---------- sample tile: the Gemini finished slab in the chosen finish ----------
    Two stacked Gemini pictures (the repaired slab and that finish's sealed coat, pinned to the
@@ -131,7 +172,11 @@ elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)
 .k3d-hero-art .k3d-tile.has-slab { width: 100%; }
 @keyframes k3d-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 @media (min-width: 981px) { .page-services .page-hero .container > * { max-width: min(60%, 720px); } }
-@media (max-width: 980px) { .k3d-hero-art { display: none; } }
+/* Tablets and phones: the sample slab floats under the headline instead of beside it. */
+@media (max-width: 980px) {
+  .k3d-hero-art { position: relative; top: auto; right: auto; bottom: auto; width: min(68vw, 330px); margin: 1.3rem auto -0.4rem; }
+  .k3d-hero-art .k3d-tile-stage { height: auto; }
+}
 
 /* ---------- services: cards tip up into place, then lean toward the mouse ---------- */
 .page-services .service-card.reveal {
@@ -233,6 +278,41 @@ elevenlabs-convai { bottom: calc(var(--tap-h) + env(safe-area-inset-bottom, 0px)
 .picker-preview h3 { color: #ff8a33; }
 .picker-preview .sys { color: rgba(255, 255, 255, 0.6); }
 .picker-preview p { color: rgba(255, 255, 255, 0.74); }
+
+/* Phones: the pick stays in view while the swatches scroll. On desktop the preview card sits beside
+   the grid; on a phone it sits under 15 swatches, so a tap changed nothing on screen. A slim bar with
+   the same Gemini slab, name and Quote button sticks under the header while the grid scrolls. */
+.picker-now { display: none; }
+@media (max-width: 860px) {
+  .picker-band { overflow: clip; } /* overflow: hidden would stop the bar from sticking */
+  .picker-now {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 4;
+    display: block;
+    margin: -2rem 0 0.7rem;      /* tucks into the gap under the tabs */
+    padding: 2rem 0 0.55rem;     /* the top part sits under the header's fade */
+    background: var(--dark);
+  }
+  .picker-now-card {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.4rem 0.5rem 0.4rem 0.45rem;
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 122, 26, 0.45);
+    box-shadow: 0 16px 26px -18px rgba(0, 0, 0, 0.9);
+  }
+  .picker-now .k3d-tile-stage { height: 58px; perspective: 600px; }
+  .picker-now .k3d-tile { width: 50px; }
+  .picker-now .k3d-tile.has-slab { width: 92px; }
+  .picker-now-text { min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .picker-now-text .sys { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .picker-now-text strong { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; line-height: 1.05; letter-spacing: 0.04em; color: #ff8a33; }
+  .picker-now-cta.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.1rem 0.95rem 0; font-size: 0.95rem; line-height: 1; }
+}
 
 /* ---------- contact: the whole service area, in a card that settles flat as it scrolls in ---------- */
 body.photo-story-layout .contact-map-card.k3d-area {
